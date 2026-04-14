@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>龙韵骧梦迎复兴 笃行实干铸精品</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        
+        :root {
+            --primary: #003087;
+        }
+        
+        * {
+            font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(180deg, #f8fafc 0%, #e0f0ff 100%);
+        }
+        
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 48, 135, 0.15);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #003087, #0055cc);
+            color: white;
+            padding: 20px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section {
+            padding: 24px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .title-text {
+            font-size: 28px;
+            line-height: 1.3;
+            font-weight: 700;
+            text-shadow: 0 4px 12px rgba(0, 48, 135, 0.3);
+        }
+        
+        .paragraph {
+            font-size: 17px;
+            line-height: 1.75;
+            color: #1e2937;
+        }
+        
+        .subtitle {
+            font-size: 15px;
+            color: #64748b;
+            letter-spacing: 1px;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border: 3px dashed #94a3b8;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #64748b;
+            font-size: 15px;
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 48px;
+            height: 48px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M12 4v16m8-8H4'/%3E%3C/svg%3E") no-repeat center;
+            transform: translate(-50%, -50%);
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #003087;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 48, 135, 0.3);
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #003087, #00bfff);
+            z-index: 9999;
+            transition: width 0.3s linear;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 背景音乐（自动播放） -->
+    <audio id="bgMusic" autoplay loop preload="auto">
+        <source src="bgmusic.mp3" type="audio/mpeg">
+        <!-- 如果音乐文件不在同目录，请修改上面的 src 为您的音乐文件地址（支持网络链接） -->
+    </audio>
+
+    <div class="container mx-auto">
+        
+        <!-- 固定顶部栏 -->
+        <div class="header text-center">
+            <div class="flex items-center justify-center gap-2">
+                <span class="text-3xl">🚄</span>
+                <h1 class="title-text">龙韵骧梦迎复兴</h1>
+            </div>
+            <p class="text-lg mt-1 font-medium tracking-widest">笃行实干铸精品</p>
+            <div class="subtitle mt-3">——武汉局集团公司襄阳客运段G71组<br>开展“客运站车服务基础工作专项整治”活动汇报材料</div>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="pt-2 pb-24">
+
+            <!-- 段落1：标题与问候 -->
+            <div class="section reveal" id="reveal-1">
+                <div class="text-center mb-8">
+                    <p class="text-[#003087] font-medium text-xl">尊敬的各位领导：</p>
+                    <p class="text-[#003087] font-medium text-xl mt-1">欢迎莅临检查指导工作！</p>
+                </div>
+            </div>
+
+            <!-- 段落2：列车基本介绍 -->
+            <div class="section reveal px-5" id="reveal-2">
+                <p class="paragraph">
+                    本次列车由襄阳客运段高铁乘务车间高38组担当旅客运输工作，列车途经汉十高铁，线路串联武当山、古隆中、襄阳等历史文化与旅游胜地，是鄂西北重要的黄金旅游客运通道。列车运用和谐号CRH380AL车型，编组为16辆，定员1061人。担当乘务工作人员共13人，列车长1人，列车员4人，餐服1人、保洁员4人，机械师1人、乘警1人，司机1人。
+                </p>
+            </div>
+
+            <!-- 图片位置1：列车运行图 / 车厢实景 -->
+            <div class="px-5">
+                <img src="1.1.JPG" class="w-full h-full object-cover rounded-2xl" alt="图片描述">
+            </div>
+
+            <!-- 一、精心谋划、统一思想 -->
+            <div class="section reveal px-5" id="reveal-3">
+                <h2 class="text-2xl font-bold text-[#003087] mb-4 flex items-center gap-2">
+                    <span class="inline-block w-8 h-8 bg-[#003087] text-white text-xl rounded-2xl flex items-center justify-center">01</span>
+                    一、精心谋划、统一思想，进一步夯实客运服务根基
+                </h2>
+                <p class="paragraph">1. 聚合力，提高思想认识。我们深刻把握汉十高铁作为旅游黄金通道、民生重要通道的服务定位，充分认识“客运站车服务工作专项整治”的重大意义。以“创新实干、当好先锋，为实现铁路现代化、当好服务和支撑中国式现代化建设的‘火车头’”主题宣讲为抓手，教育职工牢固树立“旅客至上”服务理念，深入宣传“服务就是发展、服务就是效益、服务就是市场竞争力”，引导全员将乘务工作严格融入服务流程与标准，坚持“退乘抓业务、出乘抓对标”，不断规范服务行为、提升服务标准。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-4">
+                <p class="paragraph">2. 提素质，打牢服务根基。牢固树立毫厘不差的标准观、一丝不苟的作业观、追求卓越的价值观，让“龙韵骧梦”服务理念植根于心。依托出乘学习会强化业务培训，结合汉十高铁沿线客流特点、旅游需求、静音车厢管理等内容开展专项学习。重点针对汉十高铁“襄阳东至汉口一站直达”的高效线路特点，专题开展快节奏乘降、瞬时信息播报、短途换乘组织等专项业务训练。常态化开展礼仪形体、场景模拟、应急处置训练，真实还原服务棘手问题，通过换位思考、需求判断讨论，全面提升乘务员个性化服务与瞬间应对能力，适配汉十高铁多样化旅客出行需求。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-5">
+                <p class="paragraph">3. 强管理，激发内在动力。为每名乘务员建立个人工作档案，全程记录工作表现，为评先评优提供依据。用好“畅行码”、12306等平台，畅通意见反馈渠道，主动接受监督，持续改进服务。针对本线路以年轻客流为主、追求便捷高效、即时互动的出行特征，我们优化服务流程，推行“快响应、零距离、微服务”的工作模式，大力提升青年乘务员的服务意识与沟通技巧，不断提升列车服务满意度和社会形象。</p>
+            </div>
+
+            <!-- 图片位置2：培训场景 / 服务理念海报 -->
+            <div class="px-5">
+                <img src="2.1.jpg" class="w-full h-full object-cover rounded-2xl" alt="图片描述">
+            </div>
+
+            <!-- 二、抓实基础、重在日常 -->
+            <div class="section reveal px-5" id="reveal-6">
+                <h2 class="text-2xl font-bold text-[#003087] mb-4 flex items-center gap-2">
+                    <span class="inline-block w-8 h-8 bg-[#003087] text-white text-xl rounded-2xl flex items-center justify-center">02</span>
+                    二、抓实基础、重在日常，进一步规范客运服务行为
+                </h2>
+                <p class="paragraph">我们以“基础卫生、备品配备、设备设施、标准落实、专项服务、人员素质、安全应急”为着力点，突出汉十高铁运营管理重点，狠抓问题整改销号，全面提升专业管理效能与基础工作水平。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-7">
+                <p class="paragraph">1. 严把卫生质量关，筑牢乘车体验保障。严格执行“趟有重点，月度循环”保洁机制，动态跟踪列车卫生状况，每日严把保洁验收关，现场盯促整改，确保作业程序不减、服务内容不少、工作标准不降，为汉十高铁旅客营造干净整洁的出行环境。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-8">
+                <p class="paragraph">2. 严把备品质量关，夯实服务保障基础。全面清理补强航空垃圾车、商务座服务车、红十字药箱等备品，确保齐全完好、药品不过期。配合完成服务备品集中更新，统一规范各类揭示揭挂。结合线路特点，增设汉十高铁沿线旅游资讯、换乘指引等便民提示，提升服务实用性。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-9">
+                <p class="paragraph">3. 严把设备质量关，保障设施运行良好。定期排查车门、行李架、空调、座椅、电茶炉、厕所等服务设施，确保出库上线作用良好。加强餐车设备、广播系统、对讲设备、车机联控设备检查维护，针对汉十高铁桥隧多、信号易波动特点，强化通讯设备保障，及时登记故障并报备整修。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-10">
+                <p class="paragraph">4. 严把专项服务关，提升重点服务品质。聚焦商务座、一等座服务提质，严格落实专项服务“六个一”，强化重点旅客“老、幼、病、残、孕、军、急”全流程帮扶，做好登记、交接、引导与安全提示。立足汉十高铁旅游客流、商务客流、家庭客流集中的特点，优化服务响应，提升旅客满意度。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-11">
+                <p class="paragraph">5. 严把问题整改关，推进闭环管理。建立检查、会诊、自验、追踪、整改闭环机制，分解工作目标，对照标准排查短板弱项，建立问题库，坚持“小问题不过夜、大问题不过趟”，常态化对标落标，以持续整改促班组管理提升，让标准成为习惯。</p>
+            </div>
+
+            <!-- 图片位置3：卫生 / 设备检查现场 -->
+            <div class="px-5">
+                <img src="3.1.jpg" class="w-full h-full object-cover rounded-2xl" alt="图片描述">
+            </div>
+
+            <!-- 三、主动作为、乘势而上 -->
+            <div class="section reveal px-5" id="reveal-12">
+                <h2 class="text-2xl font-bold text-[#003087] mb-4 flex items-center gap-2">
+                    <span class="inline-block w-8 h-8 bg-[#003087] text-white text-xl rounded-2xl flex items-center justify-center">03</span>
+                    三、主动作为、乘势而上，进一步提升客运服务品质
+                </h2>
+                <p class="paragraph">秉承“始于追求、终于满意”服务理念，深耕“龙韵骧梦”品牌建设，推行“动听、动人、动心”3D服务法，打造“心服务、馨体验、新感受”服务愿景。结合汉十高铁运营特色与班组实际，创新推出三大特色便民服务，丰富服务内涵：</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-13">
+                <ul class="list-none space-y-6 paragraph">
+                    <li class="flex gap-3">
+                        <span class="text-2xl text-[#003087] flex-shrink-0">•</span>
+                        <div>便民服务袋暖心护航：精心配备便民服务袋，内含针线包、一次性口罩、消毒湿巾、棉签、行李箱标签贴等物品，主动为有需要的旅客提供应急帮助，解决旅途小难题。</div>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-2xl text-[#003087] flex-shrink-0">•</span>
+                        <div>儿童折纸温馨陪伴：为乘车小朋友准备趣味折纸等小礼品，在旅途中丰富儿童旅途生活，增进亲子互动，让家庭出行更温馨、更有乐趣。</div>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-2xl text-[#003087] flex-shrink-0">•</span>
+                        <div>静音车厢无声守护：在静音车厢专属配备静音提示牌，乘务员主动引导、轻声服务，全程落实无干扰、低噪音服务标准，营造安静舒适的乘车环境，满足商务、休息旅客核心需求。</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-14">
+                <p class="paragraph">同时深化“高铁列车五多服务法”：多备一招精心想、多走一步留心看、多问一句细心访、多看一眼耐心讲、多助一把热心帮，将特色服务融入每一趟汉十高铁乘务作业，让旅客出行更有温度、更具质感。</p>
+            </div>
+
+            <!-- 图片位置4：特色服务实景 -->
+            <div class="px-5">
+                <img src="4.1.jpg" class="w-full h-full object-cover rounded-2xl" alt="图片描述">
+            </div>
+
+            <!-- 四、求实强基、风险防控 -->
+            <div class="section reveal px-5" id="reveal-15">
+                <h2 class="text-2xl font-bold text-[#003087] mb-4 flex items-center gap-2">
+                    <span class="inline-block w-8 h-8 bg-[#003087] text-white text-xl rounded-2xl flex items-center justify-center">04</span>
+                    四、求实强基、风险防控，进一步强化安全管理
+                </h2>
+                <p class="paragraph">立足汉十高铁桥隧密集、线路条件复杂、运营标准高的特点，以提升现场反应与应急处置能力为核心，坚持“预防为主、防练结合”原则，筑牢全方位安全防线，针对列车运行各类突发情况做到提前谋划、充分准备、措施到位，全力保障运输安全与旅客生命财产安全。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-16">
+                <p class="paragraph">1. 精准研判线路风险，前置防控隐患。针对汉十高铁桥隧占比高、信号覆盖不稳定、广播延迟、旅客乘降组织、多部门结合部管理等重点难点问题，每月组织班组骨干、乘务人员召开安全风险研判会，全面收集梳理线路运行、乘务作业中暴露的潜在安全隐患，逐一分析问题成因、风险等级，制定针对性防控措施与处置预案，明确各岗位责任分工，从源头防范安全事故发生，保障列车运输安全有序。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-17">
+                <p class="paragraph">2. 常态化规范化开展应急演练，筑牢实战处置能力。班组严格按照上级安全管理要求，将应急演练作为安全工作核心抓手，制定固定化、常态化演练计划，坚持每月至少开展1次专项应急演练，每趟出乘前开展简短应急复盘与实操提醒，确保演练不走过场、全员覆盖、入脑入心。</p>
+            </div>
+
+            <!-- 图片位置5：应急演练现场 -->
+            <div class="px-5">
+                <div class="image-placeholder">
+                    <p class="font-medium">📸 此处添加图片5</p>
+                    <p class="text-sm mt-1">（建议插入：应急演练、风险研判会或安全物资检查照片）</p>
+                </div>
+            </div>
+
+            <!-- 五、深挖潜力、提质增效 -->
+            <div class="section reveal px-5" id="reveal-18">
+                <h2 class="text-2xl font-bold text-[#003087] mb-4 flex items-center gap-2">
+                    <span class="inline-block w-8 h-8 bg-[#003087] text-white text-xl rounded-2xl flex items-center justify-center">05</span>
+                    五、深挖潜力、提质增效，进一步提升经营创效能力
+                </h2>
+                <p class="paragraph">紧紧围绕汉十高铁“快、准、优”的线路优势与青年客流主体，坚持服务与经营并重，以优质服务带动经营创效稳步提升。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-19">
+                <p class="paragraph">1. 依托线路优势，打造高效出行品牌。充分发挥襄阳东至汉口一站直达的黄金通道优势，全程压缩运行时间，为沿线青年商务人士、通勤一族提供“快人一步、高效便捷”的出行体验。针对年轻客群追求效率、注重时效的出行特点，我们优化作业流程，推行“快进站、快上车、快服务、快换乘”的四快工作法，最大限度压缩旅客乘降与换乘等待时间，真正体现高铁速度，彰显高铁效率。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-20">
+                <p class="paragraph">2. 精准服务青年，激活客流消费潜力。本线路客流量以年轻人为主，涵盖高校学生、青年白领、创业创客等群体，他们出行便利、追求品质、消费意愿强。班组立足青年群体出行需求，创新推出符合年轻人口味的特色服务与便民举措，如优化扫码点餐流程、增设青年旅游资讯分享、提供个性化行程建议等，精准匹配年轻旅客“说走就走、便捷舒适”的出行特色，通过提升服务体验、挖掘潜在需求，带动整体经营效益稳步增长。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-21">
+                <p class="paragraph">3. 稳定票补收入，夯实经营基础。班组依托优质服务与精准营销，平均每趟乘务可实现票补收入5000元，收入稳定且持续增长。我们坚持将服务细节转化为经营成效，通过主动推介、优质服务赢得旅客信赖，确保票补收入来源稳定、结构合理，为车班经营创效提供了坚实支撑，也为进一步提升服务品质、打造品牌形象提供了有力的经济保障。</p>
+            </div>
+
+            <!-- 图片位置6：青年旅客服务 / 票补场景 -->
+            <div class="px-5">
+                <div class="image-placeholder">
+                    <p class="font-medium">📸 此处添加图片6</p>
+                    <p class="text-sm mt-1">（建议插入：青年旅客服务、票补收入或经营创效数据图）</p>
+                </div>
+            </div>
+
+            <!-- 六、工作成效与下一步计划 -->
+            <div class="section reveal px-5" id="reveal-22">
+                <h2 class="text-2xl font-bold text-[#003087] mb-4 flex items-center gap-2">
+                    <span class="inline-block w-8 h-8 bg-[#003087] text-white text-xl rounded-2xl flex items-center justify-center">06</span>
+                    六、工作成效与下一步计划
+                </h2>
+                <p class="paragraph">今年以来，车班紧扣服务基础工作专项整治与“做精客运”要求，立足汉十高铁服务标准，同步狠抓安全管理、应急能力与经营创效，列车基础管理、服务品质、安全保障水平与经营效益显著提升。</p>
+            </div>
+
+            <div class="section reveal px-5" id="reveal-23">
+                <p class="paragraph">在总结成效的同时，我们也清醒认识到工作与上级要求、旅客期待仍有差距，部分服务细节仍需打磨，应急处置的灵活性与精准性、经营创效的精细化水平仍需提升。车班将以此次检查为契机，持续强化基础工作贯标达标，常态化开展应急演练打磨实战能力，进一步深挖汉十高铁线路优势与青年客流潜力，做精做优服务品质，做强做实经营创效，不断深化“龙韵骧梦”品牌建设，以高质量服务、高水平安全、高效益经营推动高铁车间高质量发展，为铁路客运事业发展贡献更大力量。</p>
+            </div>
+
+            <!-- 结束语 -->
+            <div class="section reveal px-5 text-center" id="reveal-24">
+                <div class="inline-block bg-gradient-to-r from-[#003087] to-[#00bfff] text-white px-8 py-4 rounded-3xl text-xl font-medium shadow-lg">
+                    汇报完毕，感谢各位领导的指导！
+                </div>
+                <p class="text-[#64748b] text-sm mt-8">武汉局集团公司襄阳客运段G71组<br>2026年4月</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 音乐控制按钮 -->
+    <div onclick="toggleMusic()" class="music-control" id="musicBtn">
+        <span id="musicIcon" class="text-2xl">🎵</span>
+    </div>
+
+    <!-- 进度条 -->
+    <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+
+    <script>
+        // Tailwind 初始化
+        function initTailwind() {
+            // 无需额外配置，直接使用类
+        }
+
+        // 自动播放音乐 + 文字逐条出现
+        let currentIndex = 0;
+        let isPlaying = true;
+        
+        function startAutoPlay() {
+            const reveals = document.querySelectorAll('.reveal');
+            const audio = document.getElementById('bgMusic');
+            
+            // 尝试自动播放音乐
+            audio.volume = 0.6;
+            const playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    console.log('%c🎵 自动播放被浏览器限制，已准备好音乐（点击右下角按钮即可播放）', 'color:#003087;font-size:14px');
+                });
+            }
+            
+            // 逐条显示文字
+            function showNext() {
+                if (!isPlaying || currentIndex >= reveals.length) return;
+                
+                reveals[currentIndex].classList.add('visible');
+                currentIndex++;
+                
+                // 动态更新进度条
+                const progress = Math.min((currentIndex / reveals.length) * 100, 100);
+                document.getElementById('progressBar').style.width = `${progress}%`;
+                
+                // 每段间隔800ms（可自行调整）
+                setTimeout(showNext, 800);
+            }
+            
+            // 开始逐条显示
+            setTimeout(() => {
+                showNext();
+            }, 600);
+        }
+        
+        // 切换音乐播放/暂停
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const icon = document.getElementById('musicIcon');
+            
+            if (audio.paused) {
+                audio.play();
+                icon.textContent = '🎵';
+                isPlaying = true;
+            } else {
+                audio.pause();
+                icon.textContent = '🔇';
+                isPlaying = false;
+            }
+        }
+        
+        // 页面加载完成后启动
+        window.onload = function() {
+            initTailwind();
+            startAutoPlay();
+            
+            // 微信/移动端友好提示
+            console.log('%c🚄 H5汇报页面已就绪\n✅ 背景音乐自动播放\n✅ 文字逐条优雅出现\n📱 竖版手机微信完美适配', 'color:#003087; font-size:16px; font-weight:700');
+            
+            // 如果需要重新播放，可刷新页面
+        };
+        
+        // 额外：支持手势重新触发音乐（微信常见兼容）
+        document.addEventListener('touchstart', function() {
+            const audio = document.getElementById('bgMusic');
+            if (audio.paused) {
+                audio.play().catch(()=>{});
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
